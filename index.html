@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><title>منصة أثر</title>
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@700&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+body { background: #3B1216; color: #F5EBE6; font-family: 'Tajawal', sans-serif; margin: 0; min-height: 100vh; display: flex; flex-direction: column; }
+nav, footer { background: #180709; padding: 12px 24px; border-bottom: 2px solid #556B55; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+nav { position: sticky; top: 0; z-index: 9; }
+.logo { font-family: 'Reem Kufi', sans-serif; font-size: 24px; color: #E6D5C3; font-weight: 700; }
+nav a, footer a { color: #F5EBE6; text-decoration: none; font-weight: bold; cursor: pointer; margin: 0 8px; }
+nav input { padding: 6px 12px; border-radius: 20px; border: 1px solid #556B55; background: #2A1214; color: #fff; outline: none; }
+.page { display: none; flex: 1; flex-direction: column; } .page.active { display: flex; }
+.hero { padding: 55px 20px; text-align: center; border-bottom: 3px solid #556B55; background: linear-gradient(rgba(59,18,22,.78), rgba(20,5,7,.9)), url('الخلفية الاولى.jpg') center/cover; }
+.hero.team-bg { background: linear-gradient(rgba(97,28,36,.82), rgba(20,5,7,.9)), url('الخلفية الثانية.jpg') center/cover; }
+h1, h2, h3 { font-family: 'Reem Kufi', sans-serif; color: #E6D5C3; margin: 0 0 8px; } .hero h1 { font-size: 44px; }
+.beige { background: #F4EFE6 radial-gradient(#E5DEC9 1.5px, transparent 1.5px); background-size: 20px 20px; color: #3B1216; padding: 40px 10%; flex: 1; }
+.card { background: #EAE2D0; border-top: 4px solid #556B55; padding: 20px; border-radius: 10px; margin-top: 15px; box-shadow: 0 4px 12px rgba(0,0,0,.06); }
+.card h2, .card h3, .beige h2 { color: #3B1216; } .card p { color: #332927; line-height: 1.8; margin: 0; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; } .center { text-align: center; }
+button { background: #556B55; color: #fff; padding: 9px 20px; border-radius: 20px; border: 1px solid #8FA88F; cursor: pointer; font-family: 'Tajawal', sans-serif; font-weight: bold; margin: 5px; }
+button:hover { background: #7A282C; }
+.modal { position: fixed; inset: 0; background: rgba(15,4,6,.92); display: none; align-items: center; justify-content: center; z-index: 99; }
+.m-box { background: #260B0E; border: 2px solid #556B55; padding: 22px; border-radius: 14px; width: 90%; max-width: 540px; text-align: center; position: relative; }
+.x { position: absolute; top: 12px; left: 16px; background: #7A282C; border-radius: 50%; width: 32px; height: 32px; padding: 0; }
+.m-box img { width: 100%; max-height: 280px; object-fit: contain; background: #170608; padding: 5px; border-radius: 8px; border: 2px solid #E6D5C3; margin: 10px 0; box-sizing: border-box; }
+.form { max-width: 680px; margin: 0 auto; } .form input, .form select, .form textarea { width: 100%; padding: 9px; margin-top: 8px; border-radius: 8px; border: 1.5px solid #B8AE9C; background: #F9F6F0; color: #3B1216; box-sizing: border-box; }
+footer { background: #140507; border-top: 2px solid #556B55; border-bottom: none; flex-direction: column; font-size: 14px; color: #B0A8A0; } footer p { margin: 0; }
+</style>
+
+</head>
+<body>
+<nav><span class="logo">✦ منصة أثر</span><div><a onclick="go('home')">الرئيسية</a>|<a onclick="go('game')">لنتذكر معاً</a>|<a onclick="go('survey')">الاستبيان</a>|<a onclick="go('team')">فريق العمل</a></div><input placeholder="🔍 ابحث..." onkeyup="find(this.value)"></nav>
+<section id="home" class="page active"><div class="hero"><h1>منصة أثر</h1><p>حيث تبقى بيوت الطين، ورائحة القهوة، وضحكات الحارة حيّة في الذاكرة.</p><button onclick="go('game')">ابدأ رحلة الذاكرة ✦</button></div>
+<div class="beige"><h2>أهلاً بك في أثر</h2><p>أثر موقع تفاعلي يوثّق تفاصيل الحياة اليومية القديمة في المجتمع السعودي: ما أكلناه، وما لعبناه، وكيف كانت بيوتنا. لم تكن الكاميرات متوفرة قديماً، فجاءت أثر لتكون أرشيفاً رقمياً يعوّض ما لم يُصوّر، ويحفظ ما رواه لنا الآباء والأجداد.</p>
+<div class="card"><h3>🤝 نربط</h3><p>الأبناء والأحفاد بموروث كبار السن بأسلوب قريب منهم.</p><p style="margin-top:12px;"><b>🕯️ لماذا أُنشئت؟</b> مساحة تعويضية تحفظ الماضي الذي لم تلتقطه الكاميرات وتقلل فجوة الأجيال.</p></div></div></section>
+<section id="game" class="page"><div class="hero"><h1>لنتذكر معاً</h1><p>✦ خض رحلة استرجاع الذكريات واستعد أجمل لحظات الماضي ✦</p></div>
+<div class="beige center"><div class="card"><h3>جاهز لرحلة الزمن الجميل؟</h3><p>استرجع ذكريات الطفولة، دكان الحارة، وتلفزيون زمان!</p><button onclick="openG()">يلا نلعب ✦</button></div></div></section>
+<div id="modal" class="modal"><div class="m-box"><button class="x" onclick="closeG()">✕</button><div id="m-body"></div></div></div>
+<section id="survey" class="page"><div class="hero"><h1>بوابة المشاركة والاستبيان</h1><p>✦ شاركنا ذكرياتك أو مقترحاتك لتطوير المنصة ✦</p></div>
+<div class="beige"><form class="card form" onsubmit="event.preventDefault();alert('تم إرسال مشاركتك بنجاح!');this.reset()"><h3>نموذج التواصل والأرشفة</h3>
+<input placeholder="👤 الاسم الكامل" required><input type="number" placeholder="🎂 العمر" required><input type="email" placeholder="📧 البريد الإلكتروني" required><input type="password" placeholder="🔒 كلمة المرور" required>
+<select><option>مكة المكرمة</option><option>الرياض</option><option>المدينة المنورة</option><option>أخرى</option></select>
+<textarea rows="3" placeholder="📜 الذكرى التراثية أو الاستعلام / الشكوى..." required></textarea><button type="submit">إرسال المشاركة ✦</button></form></div></section>
+<section id="team" class="page"><div class="hero team-bg"><h1>مؤسسي منصة أثر</h1><p>✦ العقول المبدعة التي صممت وبرمجت هذا الأرشيف التراثي ✦</p></div>
+<div class="beige grid"><div class="card"><h3>👩‍💻 ريتاج سعود السلمي</h3><p>برمجة حاسب وتطبيقات ويب<br>retaj.alsulami@athar.sa</p></div><div class="card"><h3>👩‍💻 شيماء عبد العزيز غبرة</h3><p>برمجة حاسب وتطبيقات ويب<br>shaima.ghabra@athar.sa</p></div><div class="card"><h3>👩‍💻 شوق الزهراني</h3><p>برمجة حاسب وتطبيقات ويب<br>shouq.alzahrani@athar.sa</p></div><div class="card"><h3>👩‍💻 ريوف</h3><p>برمجة حاسب وتطبيقات ويب<br>ryouf.dev@athar.sa</p></div></div></section>
+<footer><p>منصة أثر الرقمية &copy; 2026 - جميع الحقوق محفوظة</p><div><a onclick="go('home')">الرئيسية</a>|<a onclick="go('game')">لنتذكر معاً</a>|<a onclick="go('survey')">الاستبيان</a>|<a onclick="go('team')">فريق العمل</a></div></footer>
+
+<script>
+let i = 0;
+const m = [
+  { img: 'فرفيرة.jpg', t: 'فرفيرة', d: 'لعبة الفرفيرة الحماسية التي تجمع اللاعبين حول الطاولة في أجواء مليئة بالتنافس والضحك.' },
+  { img: 'كيرم.jpg', t: 'كيرم', d: 'لعبة الكيرم المحبوبة للصغار والكبار، ولا ننسى البودرة التي تُرش لتسهيل انزلاق الأقراص وسرعة اللعب.' },
+  { img: 'مجلدات سبيستون.png', t: 'مجلدات سبيستون', d: 'مجلدات سبيستون من البقالات والمكتبات التي كان الكل يحرص على تجميعها مثل كابتن ماجد وسبيستون وون بيس وغيرها.' },
+  { img: 'دكان قديم.jpg', t: 'دكان قديم', d: 'دكان الطيبين وذكريات الحارة البسيطة والحلويات والعصائر التي لا تُنسى.' },
+  { img: 'صندوق العناية.png', t: 'صندوق العناية', d: 'صندوق العناية المحتفظ فيه بالكريمات والملابس وكل ما يُحفظ بعناية كأنه كنز ثمين.' },
+  { img: 'اشرطة اغاني.jpg', t: 'أشرطة أغاني', d: 'أشرطة الكاسيت القديمة للأغاني التي كانت تُسمع وتُتبادل في الجلسات والسيارات.' }
+];
+function go(id) { document.querySelectorAll('.page').forEach(p => p.classList.remove('active')); document.getElementById(id).classList.add('active'); scrollTo(0, 0); closeG(); }
+function find(v) { if (v.includes('رئيس')) go('home'); else if (v.includes('لنتذكر')) go('game'); else if (v.includes('استبيان')) go('survey'); else if (v.includes('فريق') || v.includes('مؤسس')) go('team'); }
+function openG() { i = 0; show(); modal.style.display = 'flex'; }
+function closeG() { modal.style.display = 'none'; }
+function show() {
+  if (i >= m.length) { document.getElementById('m-body').innerHTML = `<h2>نهاية رحلة الذكريات ✦</h2><p>استمتعنا معك باسترجاع أجمل ذكريات الزمن الجميل!</p><button onclick="closeG()">إغلاق والعودة ✦</button>`; return; }
+  const x = m[i];
+  document.getElementById('m-body').innerHTML = `<span>الذكرى ${i + 1} من ${m.length}</span><h2>${x.t}</h2><img src="${x.img}"><p>${x.d}</p><button onclick="next()">يا الله ذكرتني</button><button onclick="next()">مرت على بالي</button><button onclick="next()">التالي ✦</button>`;
+}
+function next() { i++; show(); }
+</script>
+</body>
+</html>
